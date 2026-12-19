@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>Australia · 2027 Trip Plan</title>
+<style>
+:root{--bg:#f6f5f2;--paper:#ffffff;--ink:#1d1d1f;--muted:#6b6b70;--line:#e4e2dc;--accent:#0f5f7a;--accent-soft:#e3f0f4;--warm:#c8702a;--warn-bg:#fdf1e3;--warn-ink:#9a5416;--ok-bg:#e5f3ea;--ok-ink:#1f7a43;--radius:16px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:28px;line-height:1.2;margin:14px 0 4px;letter-spacing:-0.01em}
+h2{font-size:20px;line-height:1.3;margin:0 0 10px}
+p{margin:0 0 12px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.meta{color:var(--muted);font-size:15px;margin:0 0 14px}
+.gallery{border-radius:var(--radius);overflow:hidden;background:#ddd}
+.gallery .stage{position:relative;width:100%;aspect-ratio:16/9;background:#d9d9d9}
+.gallery .stage img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;color:#fff;font-size:13px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:none;cursor:pointer;aspect-ratio:4/3}
+.thumbs button img{width:100%;height:100%;object-fit:cover;display:block;opacity:.75}
+.thumbs button[aria-selected="true"]{border-color:var(--accent)}
+.thumbs button[aria-selected="true"] img{opacity:1}
+.seg{display:flex;gap:4px;padding:4px;background:#e9e7e1;border-radius:999px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 0 auto;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:500;padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
+.seg button[aria-selected="true"]{background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.tabs{position:sticky;top:0;z-index:5;margin:0 -4px 6px;padding:6px 4px;background:var(--bg)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;margin-top:14px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.metric{background:var(--bg);border-radius:12px;padding:12px 10px}
+.metric .v{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+.metric .l{font-size:13px;font-weight:600;margin-top:2px}
+.metric .d{font-size:12px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.props{margin:0}
+.props dt{font-size:13px;font-weight:600;color:var(--accent);margin-top:12px}
+.props dt:first-child{margin-top:0}
+.props dd{margin:2px 0 0}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.emph td{font-weight:700;background:var(--accent-soft)}
+figure{margin:12px 0 0}
+figure img{width:100%;height:auto;display:block;border-radius:12px}
+figcaption{font-size:12px;color:var(--muted);margin-top:6px}
+ul{margin:0;padding-left:20px}
+li{margin:0 0 8px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 4px}
+.presets button{border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;cursor:pointer;font-variant-numeric:tabular-nums}
+.presets button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.scorebar{margin-top:12px}
+.scorebar .lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.track{height:10px;background:#e9e7e1;border-radius:999px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .25s ease}
+.cat{padding:14px 0;border-top:1px solid var(--line)}
+.cat:first-child{border-top:0;padding-top:0}
+.cat .head{margin-bottom:8px;font-variant-numeric:tabular-nums}
+.cat .detail{color:var(--muted);font-size:14px;margin:8px 0 0}
+.rows{margin:10px 0 0}
+.row{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.row .lead{font-size:13px;font-weight:600;color:var(--accent)}
+.row .t{font-weight:600}
+.row .d{color:var(--muted);font-size:14px;margin-top:2px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:1px}
+.pill.warning{background:var(--warn-bg);color:var(--warn-ink)}
+.pill.success{background:var(--ok-bg);color:var(--ok-ink)}
+.subtabs{margin-bottom:6px}
+[hidden]{display:none!important}
+@media (max-width:520px){
+  h1{font-size:25px}
+  .metrics{grid-template-columns:1fr}
+  .metric{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:10px}
+  .metric .v{grid-column:2;grid-row:1;text-align:right}
+  .metric .l{grid-column:1;grid-row:1}
+  .metric .d{grid-column:1/3}
+  .row{grid-template-columns:1fr;gap:2px}
+  table{font-size:13px}
+  th,td{padding:8px 6px}
+  .seg button{font-size:13px;padding:8px 10px}
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Sydney · NSW North Coast · Port Douglas</div>
+    <div class="gallery" id="gallery">
+      <div class="stage">
+        <img id="galMain" src="" data-img="sydney" alt="Sydney Opera House and Harbour Bridge at dusk">
+        <div class="cap" id="galCap">Sydney Harbour at dusk</div>
+      </div>
+      <div class="thumbs" role="tablist" aria-label="Trip photos" id="galThumbs">
+        <button type="button" role="tab" data-i="0" aria-selected="true" aria-label="Sydney Harbour"><img src="" data-img="sydney" alt=""></button>
+        <button type="button" role="tab" data-i="1" aria-selected="false" aria-label="Cape Byron Lighthouse"><img src="" data-img="coast" alt=""></button>
+        <button type="button" role="tab" data-i="2" aria-selected="false" aria-label="Four Mile Beach, Port Douglas"><img src="" data-img="pd" alt=""></button>
+        <button type="button" role="tab" data-i="3" aria-selected="false" aria-label="Great Barrier Reef"><img src="" data-img="reef" alt=""></button>
+      </div>
+    </div>
+    <h1>Australia · 2027 Trip Plan</h1>
+    <p class="meta">12 nights on the ground · 2 travelers · Oct 11 to 25, 2027</p>
+  </header>
+
+  <nav class="tabs">
+    <div class="seg" role="tablist" aria-label="Plan sections" id="mainTabs">
+      <button type="button" role="tab" data-tab="pick" aria-selected="true">Advisor's Pick</button>
+      <button type="button" role="tab" data-tab="budget" aria-selected="false">Custom Budget</button>
+      <button type="button" role="tab" data-tab="plan" aria-selected="false">Full Plan &amp; Options</button>
+    </div>
+  </nav>
+
+  <main id="panelPick" data-panel="pick">
+    <section class="card">
+      <h2>The single best call for this trip</h2>
+      <p>Fly October 11 to 25, 2027 on the Qantas + AA open jaw out of Cleveland, swap the campervan for a one way rental car and coastal motels from Sydney to Brisbane, fly midday Virgin to Cairns, and base four nights in Port Douglas for the outer Great Barrier Reef and Daintree Rainforest. This build saves $494 compared to a 7 day campervan plan while scoring higher on sleep, flexibility, and weather resilience.</p>
+      <div class="metrics">
+        <div class="metric"><div class="v">$9,217</div><div class="l">Combined total</div><div class="d">$4,608.50 per person</div></div>
+        <div class="metric"><div class="v">8.0 / 10</div><div class="l">Enjoyment score</div><div class="d">0.87 pts per $1k (best)</div></div>
+        <div class="metric"><div class="v">Oct 11 to 25</div><div class="l">Best window</div><div class="d">Zero school holidays</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>End to end Advisor's Pick blueprint</h2>
+      <dl class="props">
+        <dt>Dates &amp; season</dt>
+        <dd>Depart CLE Mon Oct 11, land SYD Wed Oct 13, fly home CNS to CLE Mon Oct 25 (12 real nights). Clears NSW holidays (end Oct 8) and QLD holidays (end Oct 4), warmer water and nights than September, and beats Nov 1 stinger season.</dd>
+        <dt>International flights</dt>
+        <dd>Qantas + AA open jaw CLE to SYD / CNS to CLE ($3,721 combined / $1,860.50 pp). 1 to 2 stops on a single protected ticket with checked bag included. Only downgrade to the $2,882 Air Canada + Virgin fare if you verify all three: single ticket, bags included, and Oct 13 arrival.</dd>
+        <dt>Domestic hop</dt>
+        <dd>Virgin Australia BNE to CNS midday nonstop on Thu Oct 21 ($197 combined / $98.50 pp). Skips the 6:00 AM Jetstar trap that collides with vehicle drop off and adds hidden bag fees.</dd>
+        <dt>Road leg (5 nights)</dt>
+        <dd>One way rental car + 5 coastal motels from Sydney to Brisbane, plus a 4 day Cairns hire car ($1,310 combined / $655 pp, or $1,115 if you take the $115 round trip Port Douglas shuttle instead of a Cairns car).</dd>
+        <dt>City &amp; Reef stays</dt>
+        <dd>Barangaroo Park Apts in Sydney for 3 nights ($732) + Silkari Reflections in Port Douglas for 4 nights ($607) = $1,339 combined ($669.50 pp). Keep rooms refundable until flights are ticketed.</dd>
+        <dt>Reef &amp; rainforest</dt>
+        <dd>Wavelength small boat outer reef day trip on Fri Oct 22 ($425 observed) + Daintree River croc cruise and ferry on Sat Oct 23 ($175) = $600 combined ($300 pp). Running the reef on day one keeps Sunday open as a wind backup.</dd>
+        <dt>Food, transit &amp; admin</dt>
+        <dd>Value dining and local transit ($1,800 / $900 pp) + ETA 601, eSIM, and medical plus misconnect travel insurance ($250 / $125 pp). Want to trim $610 with tiny impact? Drop Food to Budget ($8,607 combined / $4,303.50 pp).</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Advisor's Mix breakdown</h2>
+      <div class="tablewrap">
+        <table id="advisorTable">
+          <thead><tr><th>Category</th><th>Tier</th><th class="num">Combined</th><th class="num">Per person</th><th class="num">Score</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <figure>
+        <img src="" data-img="reef" alt="Aerial view of the Great Barrier Reef coral formations">
+        <figcaption>Outer Great Barrier Reef, Queensland (Photo: Ank Kumar, CC BY SA 4.0)</figcaption>
+      </figure>
+    </section>
+
+    <section class="card">
+      <h2>Why this beat the alternatives</h2>
+      <ul>
+        <li>Car + coastal motels ($1,310) beats Spaceships Estima ($1,260): for $50 more total ($25 pp), you get a real bed, hot showers, zero depot hours stress, and dry evenings during Coffs Harbour's 96 mm October rain instead of crouching inside a 1.2 m low roof van.</li>
+        <li>Car + coastal motels beats the 7 day high top van ($1,810 to $2,470): saves $500 to $1,160 and keeps all 3 nights in Sydney and all 4 nights in Port Douglas intact.</li>
+        <li>October 11 to 25 beats September 5 to 17: October is the only verified live price window, offers warmer Sydney nights (13.6C vs 11.1C) and warmer reef water, and avoids Australian Father's Day (Sep 5) and the Sep 18 QLD school holiday cliff. Flip to September only if priced September flights come back at least $400 cheaper for two.</li>
+        <li>Qantas + AA ($3,721) beats Air Canada + Virgin ($2,882): once checked bags are factored in, the real gap shrinks to ~$540 to $690, and skipping a 5 connection itinerary protects your Oct 13 arrival and ~$450/night ground schedule.</li>
+      </ul>
+    </section>
+  </main>
+
+  <main id="panelBudget" data-panel="budget" hidden>
+    <section class="card">
+      <h2>Build your own trip mix</h2>
+      <p>Pick Budget, Value, or Comfort independently for any category below. Totals, per person splits, and the weighted enjoyment score update live. Anchor prices come from the Dec 19, 2026 live pull (1 AUD = 0.6463 USD), and non quoted items are planning estimates.</p>
+      <div class="presets" id="presets">
+        <button type="button" data-preset="advisor">Advisor's Mix ($9,217)</button>
+        <button type="button" data-preset="budget">All Budget ($7,248)</button>
+        <button type="button" data-preset="value">All Value ($9,217)</button>
+        <button type="button" data-preset="comfort">All Comfort ($12,461)</button>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="v" id="mTotal"></div><div class="l">Combined total</div><div class="d" id="mTotalDetail"></div></div>
+        <div class="metric"><div class="v" id="mPerPerson"></div><div class="l">Per person split</div><div class="d">50 / 50 split for two</div></div>
+        <div class="metric"><div class="v" id="mScore"></div><div class="l">Enjoyment vs budget</div><div class="d" id="mScoreDetail"></div></div>
+      </div>
+      <div class="scorebar">
+        <div class="lbl"><span>Enjoyment score</span><span id="barLabel"></span></div>
+        <div class="track" role="progressbar" aria-label="Enjoyment score out of 10" aria-valuemin="0" aria-valuemax="10" id="scoreTrack"><div class="fill" id="scoreFill"></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Customize each category</h2>
+      <div id="catList"></div>
+    </section>
+
+    <section class="card">
+      <h2>Live selection breakdown</h2>
+      <div class="tablewrap">
+        <table id="summaryTable">
+          <thead><tr><th>Category</th><th>Tier</th><th class="num">Combined</th><th class="num">Per person</th><th class="num">Enjoyment</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p>Enjoyment weights: Road leg 20%, Stays 20%, Reef 20%, Food 20%, International flights 10%, Domestic flight 5%, Admin 5%. Highest marginal value upgrades: Road leg (+$50 for +3.5 pts) and Domestic flight (+$38 for +2.5 pts). Lowest marginal value: Comfort food (+$870 for +1.0 pt).</p>
+    </section>
+  </main>
+
+  <main id="panelPlan" data-panel="plan" hidden>
+    <section class="card">
+      <h2>Sydney to Brisbane road leg: 3 options side by side</h2>
+      <p>Sat Oct 16 pickup to Thu Oct 21 drop off spans 5 nights (5 to 6 billable days depending on drop off hour). Freedom camping is fined along the NSW coast, so every van night requires a paid holiday park. Every row below includes like for like Cairns to Port Douglas transport.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Option</th><th>Trade offs</th><th class="num">All in (combined / pp)</th></tr></thead>
+          <tbody>
+            <tr class="emph"><td>Rental car + 5 coastal motels (Pick)</td><td>Real bed, hot showers, zero depot hours stress, easy parking, dry in rain. Drops to $1,115 ($557.50 pp) with Port Douglas shuttle instead of Cairns car.</td><td class="num">$1,310 ($655 pp)</td></tr>
+            <tr><td>Spaceships 6 day compact Estima</td><td>5 day min, $0 one way fee, 24/7 contactless pickup and drop off. Low 1.2 m interior height (no standing room), condensation on cool nights.</td><td class="num">$1,260 ($630 pp)</td></tr>
+            <tr><td>7 day high top (Apollo, Britz, Maui, Mighty)</td><td>True standing campervan, AU$205 one way fee, 9:00 AM to 3:30 PM depot hours. 7 day minimum forces cutting 1 night from Sydney or Port Douglas.</td><td class="num">$1,810 to $2,470 ($905 to $1,235 pp)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Best timing: October primary + backup months</h2>
+      <p>Official 2027 NSW spring holidays run Sep 27 to Oct 8 (Term 4 starts Mon Oct 11) and Queensland runs Sep 18 to Oct 4 (Term 4 starts Tue Oct 5), with both states' public holidays on Mon Oct 4. Avoid April (school holidays, heavy rain, stingers) and November (stinger season starts Nov 1).</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Window</th><th>Weather &amp; stingers</th><th class="num">Price vs Oct (vans)</th></tr></thead>
+          <tbody>
+            <tr class="emph"><td>Oct 11 to 25 (Pick)</td><td>Sydney 22.2C, Cairns 29.7C, last dry pre stinger month, zero school holidays, Coffs 96 mm rain</td><td class="num">Verified baseline (AU$218/day van median)</td></tr>
+            <tr><td>Sep 5 to 17 (Best backup)</td><td>Sydney 20.1C, Cairns 28.2C, drier coast (Coffs 60 mm), beats Sep 18 QLD hols, hits Father's Day Sep 5</td><td class="num">~14% cheaper vans (AU$187/day), flip if flights are $400+ less</td></tr>
+            <tr><td>Late Aug to early Sep</td><td>Driest reef weather (27 mm), zero stingers, cooler Sydney (17.9C) and ~8C coast nights</td><td class="num">~22% cheaper vans (AU$171/day)</td></tr>
+            <tr><td>May (after May 3)</td><td>QLD Labour Day is May 3, stinger season still ending, wettest NSW coast month (161 mm)</td><td class="num">~26% cheaper vans (AU$162/day)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Day by day route</h2>
+      <div class="seg subtabs" role="tablist" aria-label="Route legs" id="legTabs">
+        <button type="button" role="tab" data-leg="sydney" aria-selected="true">Sydney · 3 nts</button>
+        <button type="button" role="tab" data-leg="coast" aria-selected="false">Coast · 5 nts</button>
+        <button type="button" role="tab" data-leg="reef" aria-selected="false">Port Douglas · 4 nts</button>
+        <button type="button" role="tab" data-leg="whitsundays" aria-selected="false">vs Whitsundays</button>
+      </div>
+
+      <div data-legpanel="sydney">
+        <figure>
+          <img src="" data-img="sydney" alt="Sydney Opera House and Harbour Bridge at dusk">
+          <figcaption>Sydney Harbour at dusk (Photo: Benh LIEU SONG, CC BY SA 4.0)</figcaption>
+        </figure>
+        <dl class="props" style="margin-top:12px">
+          <dt>Dates</dt><dd>Wed Oct 13 to Sat Oct 16, 2027 (3 nights)</dd>
+          <dt>Stay</dt><dd>Barangaroo Park Apts ($244/nt), Urban Rest Double Bay ($211/nt), or Crystalbrook Albion Surry Hills ($327/nt)</dd>
+          <dt>Transit</dt><dd>No car needed. Trains, ferries, and tap to pay everywhere.</dd>
+        </dl>
+        <div class="rows">
+          <div class="row"><div class="lead">Wed Oct 13</div><div><div class="t">Land, walk Paddington, ferry to Watsons Bay</div><div class="d">Jet lag half day. Get daylight in Centennial Park, take the Circular Quay ferry for harbour fish and chips, sleep by 9:00 PM.</div></div></div>
+          <div class="row"><div class="lead">Thu Oct 14</div><div><div class="t">Bondi to Coogee coastal walk</div><div class="d">Start early (6 km walk), swim at Bronte or Clovelly, late lunch in Coogee, dinner in Surry Hills.</div></div></div>
+          <div class="row"><div class="lead">Fri Oct 15</div><div><div class="t">Blue Mountains by train</div><div class="d">Train from Central (~2h each way) to Wentworth Falls or Katoomba. Hike National Pass and Echo Point, dinner in Newtown. Wet weather backup: Art Gallery of NSW and Surry Hills food crawl.</div></div></div>
+        </div>
+      </div>
+
+      <div data-legpanel="coast" hidden>
+        <figure>
+          <img src="" data-img="coast" alt="Cape Byron Lighthouse overlooking the NSW North Coast">
+          <figcaption>Cape Byron Lighthouse, NSW North Coast (Photo: Maksym Kozlenko, CC BY SA 4.0)</figcaption>
+        </figure>
+        <dl class="props" style="margin-top:12px">
+          <dt>Dates</dt><dd>Sat Oct 16 to Thu Oct 21, 2027 (Sydney to Brisbane)</dd>
+          <dt>Clock shift</dt><dd>NSW daylight saving starts Oct 3, so Queensland is 1 hour behind NSW. Clocks go back at the border.</dd>
+          <dt>Rain plan</dt><dd>Coffs averages 96 mm in October. If rain hits, swap hikes for Bellingen cafes, local breweries, and coastal lookouts.</dd>
+        </dl>
+        <div class="rows">
+          <div class="row"><div class="lead">Sat Oct 16</div><div><div class="t">Pick up car, drive to Seal Rocks (3.5 to 4h)</div><div class="d">Sugarloaf Point lighthouse and Treachery Beach. Sleep near Seal Rocks or Port Stephens.</div></div></div>
+          <div class="row"><div class="lead">Sun Oct 17</div><div><div class="t">Bellingen and Dorrigo (3.5h)</div><div class="d">Rainforest walks in Dorrigo National Park, then Bellingen for local coffee and river town dinner.</div></div></div>
+          <div class="row"><div class="lead">Mon Oct 18</div><div><div class="t">Yamba (3h)</div><div class="d">The quieter, better Byron. Angourie rock pools, Yuraygir coastal walk, sunset at Pippi Beach.</div></div></div>
+          <div class="row"><div class="lead">Tue Oct 19</div><div><div class="t">Lennox Head + Byron morning stop (2h)</div><div class="d">Sleep at Lennox Head or Ballina (25 min from Byron). Hit Cape Byron lighthouse at 7:00 AM for sunrise and coffee, gone by 10:30 AM.</div></div></div>
+          <div class="row"><div class="lead">Wed Oct 20</div><div><div class="t">Gold Coast to Brisbane</div><div class="d">Burleigh Heads headland walk, coffee in Brisbane West End, sleep within 30 min of Brisbane Airport.</div></div></div>
+          <div class="row"><div class="lead">Thu Oct 21</div><div><div class="t">Drop car by 9:00 AM, fly Virgin BNE to CNS <span class="pill warning">Skip 6 AM flight</span></div><div class="d">Book a 10:00 AM to 1:00 PM Virgin flight ($197 observed). Drive 1h north from Cairns to Port Douglas (or take the $115 round trip shuttle).</div></div></div>
+        </div>
+      </div>
+
+      <div data-legpanel="reef" hidden>
+        <figure>
+          <img src="" data-img="pd" alt="Four Mile Beach in Port Douglas, Queensland">
+          <figcaption>Four Mile Beach, Port Douglas (Photo: Chris Olszewski, CC BY SA 4.0)</figcaption>
+        </figure>
+        <dl class="props" style="margin-top:12px">
+          <dt>Dates</dt><dd>Thu Oct 21 to Mon Oct 25, 2027 (4 nights)</dd>
+          <dt>Stay</dt><dd>Silkari Reflections ($152/nt), Mantra In The Village ($115/nt), or Lazy Lizard ($181/nt)</dd>
+          <dt>Safety</dt><dd>Wear boat supplied stinger suits on reef days. Never swim in Daintree creeks or rivers (crocs).</dd>
+        </dl>
+        <div class="rows">
+          <div class="row"><div class="lead">Fri Oct 22</div><div><div class="t">Outer Great Barrier Reef (small boat) <span class="pill success">Day 1 priority</span></div><div class="d">Book Wavelength ($425 observed / $212.50 pp, incl. levy). Running it Friday keeps Sunday open if wind cancels.</div></div></div>
+          <div class="row"><div class="lead">Sat Oct 23</div><div><div class="t">Daintree Rainforest &amp; Cape Tribulation</div><div class="d">Mossman Gorge, early Daintree River croc cruise, Cape Tribulation, Cow Bay. Self drive or book a small group guide.</div></div></div>
+          <div class="row"><div class="lead">Sun Oct 24</div><div><div class="t">Slow day / Reef weather backup</div><div class="d">Port Douglas Sunday market, Flagstaff Hill lookout, Four Mile Beach. Move Sunday night to Cairns only if Monday's flight leaves before 10:00 AM.</div></div></div>
+          <div class="row"><div class="lead">Mon Oct 25</div><div><div class="t">Drive to CNS (1 to 1.25h), fly home</div><div class="d">Evening US flights from Sydney (UA829 SFO 8:05 PM AEDT, QF75 YVR 8:30 PM AEDT, AC38 YVR 4:00 PM AEDT) connect same day from Cairns.</div></div></div>
+        </div>
+      </div>
+
+      <div data-legpanel="whitsundays" hidden>
+        <div class="rows">
+          <div class="row"><div class="lead">Port Douglas (Pick)</div><div><div class="t">Outer Reef + Daintree Rainforest + easy Cairns exit <span class="pill success">Recommended</span></div><div class="d">Small boat outer reef access ($425 observed), UNESCO rainforest 45 min away, walkable resort town, and direct Cairns (CNS) flights to Sydney and Brisbane.</div></div></div>
+          <div class="row"><div class="lead">Whitsundays (Plan C)</div><div><div class="t">Whitehaven Beach sailing via Proserpine (PPP), weaker rainforest</div><div class="d">Flies into Proserpine (PPP, ~1,000 km south of Port Douglas, $171 Virgin observed) with Ocean Rafting ($335 observed), but no Daintree, more backpacker vibe in Airlie Beach, and harder open jaw exit.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Flight hubs &amp; Cairns exit math</h2>
+      <p>Open jaw CLE to SYD / CNS to CLE beats a Sydney round trip plus domestic return by $700 to $840. Nearby drive hubs (DTW, ORD, YYZ) mostly wash out after driving, parking, and positioning flights, except ANA via Tokyo from Chicago if you want an 11h layover.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Origin</th><th class="num">Observed 2 pax (pp)</th><th>Verdict</th></tr></thead>
+          <tbody>
+            <tr class="emph"><td>CLE open jaw (Qantas + AA)</td><td class="num">$3,721 to $4,000 ($1,860.50 to $2,000 pp)</td><td>Advisor's Pick (1 to 2 stops, bag incl.)</td></tr>
+            <tr><td>CLE open jaw (AC + VA)</td><td class="num">$2,882 ($1,441 pp)</td><td>Budget floor (verify single ticket, bags, Oct 13 arrival)</td></tr>
+            <tr><td>ORD (ANA via Tokyo)</td><td class="num">$1,907 ($953.50 pp)</td><td>Only hub worth driving for (11h layover)</td></tr>
+            <tr><td>DTW / YYZ / ORD std</td><td class="num">$2,478 to $3,030 ($1,239 to $1,515 pp)</td><td>Washes out after drive, parking, return leg</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Booking calendar &amp; buy targets</h2>
+      <p>Travel Planner checks prices on the 1st of every month and tightens to weekly on Apr 1, 2027 or whenever any watched fare drops within 10% of target. Keep all hotels refundable until flights are ticketed.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Item</th><th>When to book</th><th class="num">Buy target (combined / pp)</th></tr></thead>
+          <tbody>
+            <tr><td>Intl open jaw (Qantas + AA)</td><td>Apr to Jul 2027</td><td class="num">$3,400 or less ($1,700 pp)</td></tr>
+            <tr><td>Intl open jaw (budget floor)</td><td>Apr to Jul 2027</td><td class="num">$2,900 or less ($1,450 pp), instant buy under $2,700</td></tr>
+            <tr><td>Domestic BNE to CNS (Virgin)</td><td>Jun to Aug 2027</td><td class="num">$197 or less ($98.50 pp) mid morning</td></tr>
+            <tr><td>Sydney &amp; Port Douglas stays</td><td>Right after flights</td><td class="num">$1,339 or less ($669.50 pp) refundable</td></tr>
+            <tr><td>Coastal motels &amp; rental car</td><td>May to Jul 2027</td><td class="num">$1,310 or less ($655 pp) all in</td></tr>
+            <tr><td>Wavelength reef day trip</td><td>Jul to Aug 2027</td><td class="num">$425 ($212.50 pp) for Fri Oct 22</td></tr>
+            <tr><td>Australian ETA 601</td><td>Before nonrefundable bookings</td><td class="num">AU$40 total (~$26 / $13 pp)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Tourist traps to skip &amp; verified logistics</h2>
+      <ul>
+        <li>Sydney Harbour Bridge Climb: expensive. Walk the bridge footpath for free.</li>
+        <li>Big 300 person pontoon reef boats: book a small outer reef boat like Wavelength instead.</li>
+        <li>Sleeping in Byron Bay: peak markup and crowds. Sleep in Lennox Head and visit Byron at 7:00 AM.</li>
+        <li>Hop on hop off buses, Darling Harbour tourist restaurants, and Hartley's Crocodile Adventures.</li>
+        <li>Freedom camping near Byron or NSW beaches: council fines are strictly enforced.</li>
+        <li>Cairns Esplanade as a base: only sleep in Cairns on Oct 24 if an early Monday flight forces it.</li>
+      </ul>
+      <dl class="props" style="margin-top:14px">
+        <dt>Australian ETA</dt><dd>Subclass 601 via official AustralianETA app (Dept. of Home Affairs), AU$20 each, usually instant, valid 12 months (up to 3 months per stay). No separate departure tax (AU$70 PMC is built into airfare).</dd>
+        <dt>Insurance &amp; medical</dt><dd>US citizens do not have reciprocal Medicare in Australia. Carry travel medical, trip cancellation, and misconnect coverage.</dd>
+        <dt>Biosecurity</dt><dd>Declare all food, wood, and outdoor gear at customs. Clean hiking boots before flying.</dd>
+        <dt>Driving &amp; tolls</dt><dd>Left hand drive, clockwise roundabouts, max 3 to 4h driving per day. Electronic tolls in Sydney (Linkt) and Brisbane (Go Via).</dd>
+        <dt>Phones &amp; money</dt><dd>Pre buy eSIM ($25 to $40) and download offline maps for Daintree and NSW coast. Tap to pay everywhere, tipping not expected, Type I 230V plugs.</dd>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){var c={};["sydney","coast","pd","reef"].forEach(function(k){c[k]={"sydney":"sydney-harbour.jpg","coast":"nsw-coast.jpg","pd":"port-douglas.jpg","reef":"great-barrier-reef.jpg"}[k];});Array.prototype.forEach.call(document.querySelectorAll("img[data-img]"),function(im){im.src=c[im.getAttribute("data-img")];});})();
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var CATEGORIES = [
+    { key: "flights", name: "International flights", weight: 0.1, tiers: {
+      budget: { cost: 2882, score: 5.0, label: "Budget", detail: "Air Canada + Virgin open jaw (2 stops out, 3 stops back, verify bags & Oct 13 arrival)" },
+      value: { cost: 3721, score: 7.5, label: "Value", detail: "Qantas + AA open jaw (1 to 2 stops, single ticket, checked bag included)" },
+      comfort: { cost: 4000, score: 7.8, label: "Comfort", detail: "Upper Qantas + AA open jaw band (price Premium Economy if upgrading seat)" } } },
+    { key: "domestic", name: "Domestic BNE to CNS", weight: 0.05, tiers: {
+      budget: { cost: 159, score: 5.5, label: "Budget", detail: "Jetstar 6:00 AM nonstop (carry on only, checked bags add $40 to $80)" },
+      value: { cost: 197, score: 8.0, label: "Value", detail: "Virgin Australia mid morning nonstop (clean midday connection)" },
+      comfort: { cost: 271, score: 8.3, label: "Comfort", detail: "Qantas nonstop with bag included" } } },
+    { key: "road", name: "Road leg & Port Douglas car", weight: 0.2, tiers: {
+      budget: { cost: 1260, score: 5.0, label: "Budget", detail: "Spaceships 6 day compact Estima (1.2 m interior, parks, fuel, tolls, Cairns car)" },
+      value: { cost: 1310, score: 8.5, label: "Value", detail: "One way rental car + 5 coastal motels + fuel, tolls & Cairns hire car" },
+      comfort: { cost: 2470, score: 6.5, label: "Comfort", detail: "Newer 7 day high top campervan + full cover + top parks (trims 1 night)" } } },
+    { key: "stays", name: "City & Reef stays (7 nts)", weight: 0.2, tiers: {
+      budget: { cost: 1092, score: 6.0, label: "Budget", detail: "Urban Rest Double Bay (3 nts, $633) + Mantra Port Douglas (4 nts, $459)" },
+      value: { cost: 1339, score: 7.5, label: "Value", detail: "Barangaroo Park Apts Sydney (3 nts, $732) + Silkari Reflections (4 nts, $607)" },
+      comfort: { cost: 1705, score: 8.8, label: "Comfort", detail: "Crystalbrook Albion Surry Hills (3 nts, $981) + Lazy Lizard (4 nts, $724)" } } },
+    { key: "reef", name: "Reef & activities", weight: 0.2, tiers: {
+      budget: { cost: 475, score: 7.0, label: "Budget", detail: "Wavelength outer reef ($425) + self guided Daintree ferry" },
+      value: { cost: 600, score: 8.5, label: "Value", detail: "Wavelength outer reef ($425) + Daintree river croc cruise & ferry" },
+      comfort: { cost: 1025, score: 9.0, label: "Comfort", detail: "Wavelength outer reef ($425) + private small group Daintree guide" } } },
+    { key: "food", name: "Food & local transit", weight: 0.2, tiers: {
+      budget: { cost: 1190, score: 6.0, label: "Budget", detail: "Groceries, casual cafes, and trains (~$90/day combined)" },
+      value: { cost: 1800, score: 7.8, label: "Value", detail: "Great local dinners, coffee, and transit (~$130/day combined)" },
+      comfort: { cost: 2670, score: 8.8, label: "Comfort", detail: "Top Sydney & Port Douglas dining plus rideshares (~$190/day combined)" } } },
+    { key: "admin", name: "ETA, eSIM & insurance", weight: 0.05, tiers: {
+      budget: { cost: 190, score: 6.0, label: "Budget", detail: "ETA 601 ($26 for two), eSIM, basic medical travel insurance" },
+      value: { cost: 250, score: 7.5, label: "Value", detail: "ETA 601 ($26), eSIM, trip cancellation & misconnect insurance" },
+      comfort: { cost: 320, score: 8.0, label: "Comfort", detail: "ETA 601 ($26), high data eSIM, cancel for any reason cover" } } }
+  ];
+
+  var TIERS = ["budget", "value", "comfort"];
+  var PRESETS = {
+    advisor: { flights: "value", domestic: "value", road: "value", stays: "value", reef: "value", food: "value", admin: "value" },
+    budget: { flights: "budget", domestic: "budget", road: "budget", stays: "budget", reef: "budget", food: "budget", admin: "budget" },
+    value: { flights: "value", domestic: "value", road: "value", stays: "value", reef: "value", food: "value", admin: "value" },
+    comfort: { flights: "comfort", domestic: "comfort", road: "comfort", stays: "comfort", reef: "comfort", food: "comfort", admin: "comfort" }
+  };
+  var ADVISOR_SELECTION = PRESETS.advisor;
+  var selection = Object.assign({}, ADVISOR_SELECTION);
+  var advisorTotal = 9217;
+
+  function fmtUsd(amount) {
+    var hasCents = Math.abs(amount % 1) > 0.001;
+    return "$" + amount.toLocaleString("en-US", {
+      minimumFractionDigits: hasCents ? 2 : 0,
+      maximumFractionDigits: hasCents ? 2 : 0
+    });
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function compute(sel) {
+    var totalCombined = CATEGORIES.reduce(function (sum, cat) { return sum + cat.tiers[sel[cat.key]].cost; }, 0);
+    var totalPerPerson = totalCombined / 2;
+    var weightedScore = CATEGORIES.reduce(function (sum, cat) { return sum + cat.tiers[sel[cat.key]].score * cat.weight; }, 0);
+    var valuePerK = weightedScore / (totalCombined / 1000);
+    var deltaVsAdvisor = totalCombined - advisorTotal;
+    return { totalCombined: totalCombined, totalPerPerson: totalPerPerson, weightedScore: weightedScore, valuePerK: valuePerK, deltaVsAdvisor: deltaVsAdvisor };
+  }
+
+  function rowHtml(cells, emph) {
+    return "<tr" + (emph ? ' class="emph"' : "") + ">" + cells.map(function (c, i) {
+      return "<td" + (i >= 2 ? ' class="num"' : "") + ">" + esc(c) + "</td>";
+    }).join("") + "</tr>";
+  }
+
+  function fillTable(id, rows) {
+    document.querySelector("#" + id + " tbody").innerHTML = rows.map(function (r, i) { return rowHtml(r, i === 7); }).join("");
+  }
+
+  function sameAs(a, b) {
+    return CATEGORIES.every(function (cat) { return a[cat.key] === b[cat.key]; });
+  }
+
+  function renderCategories() {
+    var list = document.getElementById("catList");
+    list.innerHTML = CATEGORIES.map(function (cat) {
+      var chosen = cat.tiers[selection[cat.key]];
+      var opts = TIERS.map(function (t) {
+        return '<button type="button" role="radio" data-cat="' + cat.key + '" data-tier="' + t + '" aria-checked="' + (selection[cat.key] === t) + '" aria-selected="' + (selection[cat.key] === t) + '">' + chosen0(cat, t) + "</button>";
+      }).join("");
+      return '<div class="cat" id="cat-' + cat.key + '">' +
+        '<div class="head"><strong>' + esc(cat.name) + "</strong> · " + fmtUsd(chosen.cost) + " combined (" + fmtUsd(chosen.cost / 2) + " pp) · " + chosen.score.toFixed(1) + "/10</div>" +
+        '<div class="seg" role="radiogroup" aria-label="' + esc(cat.name) + '">' + opts + "</div>" +
+        '<p class="detail">' + esc(chosen.detail) + "</p></div>";
+    }).join("");
+  }
+
+  function chosen0(cat, t) {
+    return cat.tiers[t].label + " · " + fmtUsd(cat.tiers[t].cost);
+  }
+
+  function renderBudget() {
+    var c = compute(selection);
+    document.getElementById("mTotal").textContent = fmtUsd(c.totalCombined);
+    document.getElementById("mTotalDetail").textContent =
+      c.deltaVsAdvisor === 0 ? "Matches Advisor's Mix"
+        : c.deltaVsAdvisor > 0 ? "+" + fmtUsd(c.deltaVsAdvisor) + " vs Advisor's Mix"
+        : fmtUsd(Math.abs(c.deltaVsAdvisor)) + " below Advisor's Mix";
+    document.getElementById("mPerPerson").textContent = fmtUsd(c.totalPerPerson);
+    document.getElementById("mScore").textContent = c.weightedScore.toFixed(1) + " / 10";
+    document.getElementById("mScoreDetail").textContent = c.valuePerK.toFixed(2) + " pts per $1k spent";
+    document.getElementById("barLabel").textContent = c.weightedScore.toFixed(1) + " / 10";
+    document.getElementById("scoreFill").style.width = Math.max(0, Math.min(100, c.weightedScore * 10)) + "%";
+    document.getElementById("scoreTrack").setAttribute("aria-valuenow", c.weightedScore.toFixed(1));
+
+    var rows = CATEGORIES.map(function (cat) {
+      var chosen = cat.tiers[selection[cat.key]];
+      return [cat.name, chosen.label, fmtUsd(chosen.cost), fmtUsd(chosen.cost / 2), chosen.score.toFixed(1) + " / 10"];
+    });
+    rows.push(["Total",
+      c.deltaVsAdvisor === 0 ? "Advisor's Mix"
+        : c.deltaVsAdvisor > 0 ? "+" + fmtUsd(c.deltaVsAdvisor) + " vs Pick"
+        : fmtUsd(Math.abs(c.deltaVsAdvisor)) + " under Pick",
+      fmtUsd(c.totalCombined), fmtUsd(c.totalPerPerson), c.weightedScore.toFixed(1) + " / 10"]);
+    fillTable("summaryTable", rows);
+
+    Array.prototype.forEach.call(document.querySelectorAll("#presets button"), function (b) {
+      b.setAttribute("aria-pressed", String(sameAs(selection, PRESETS[b.getAttribute("data-preset")])));
+    });
+    renderCategories();
+  }
+
+  function renderAdvisor() {
+    var rows = CATEGORIES.map(function (cat) {
+      var chosen = cat.tiers[ADVISOR_SELECTION[cat.key]];
+      return [cat.name, chosen.label, fmtUsd(chosen.cost), fmtUsd(chosen.cost / 2), chosen.score.toFixed(1) + " / 10"];
+    });
+    rows.push(["Total", "Advisor's Mix", "$9,217", "$4,608.50", "8.0 / 10"]);
+    fillTable("advisorTable", rows);
+  }
+
+  function setTab(name) {
+    Array.prototype.forEach.call(document.querySelectorAll("#mainTabs button"), function (b) {
+      b.setAttribute("aria-selected", String(b.getAttribute("data-tab") === name));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("main[data-panel]"), function (p) {
+      p.hidden = p.getAttribute("data-panel") !== name;
+    });
+  }
+
+  function setLeg(name) {
+    Array.prototype.forEach.call(document.querySelectorAll("#legTabs button"), function (b) {
+      b.setAttribute("aria-selected", String(b.getAttribute("data-leg") === name));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-legpanel]"), function (p) {
+      p.hidden = p.getAttribute("data-legpanel") !== name;
+    });
+  }
+
+  var PHOTOS = [
+    { src: document.querySelector('#galThumbs button[data-i="0"] img').src, alt: "Sydney Opera House and Harbour Bridge at dusk", cap: "Sydney Harbour at dusk" },
+    { src: document.querySelector('#galThumbs button[data-i="1"] img').src, alt: "Cape Byron Lighthouse overlooking the NSW North Coast", cap: "Cape Byron Lighthouse, NSW North Coast" },
+    { src: document.querySelector('#galThumbs button[data-i="2"] img').src, alt: "Four Mile Beach in Port Douglas, Queensland", cap: "Four Mile Beach, Port Douglas" },
+    { src: document.querySelector('#galThumbs button[data-i="3"] img').src, alt: "Aerial view of the Great Barrier Reef in Queensland", cap: "Outer Great Barrier Reef, Queensland" }
+  ];
+
+  function setPhoto(i) {
+    var p = PHOTOS[i];
+    var main = document.getElementById("galMain");
+    main.src = p.src;
+    main.alt = p.alt;
+    document.getElementById("galCap").textContent = p.cap;
+    Array.prototype.forEach.call(document.querySelectorAll("#galThumbs button"), function (b) {
+      b.setAttribute("aria-selected", String(Number(b.getAttribute("data-i")) === i));
+    });
+  }
+
+  document.getElementById("mainTabs").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-tab]");
+    if (b) setTab(b.getAttribute("data-tab"));
+  });
+  document.getElementById("legTabs").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-leg]");
+    if (b) setLeg(b.getAttribute("data-leg"));
+  });
+  document.getElementById("galThumbs").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-i]");
+    if (b) setPhoto(Number(b.getAttribute("data-i")));
+  });
+  document.getElementById("presets").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-preset]");
+    if (!b) return;
+    selection = Object.assign({}, PRESETS[b.getAttribute("data-preset")]);
+    renderBudget();
+  });
+  document.getElementById("catList").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-cat]");
+    if (!b) return;
+    selection[b.getAttribute("data-cat")] = b.getAttribute("data-tier");
+    renderBudget();
+  });
+
+  renderAdvisor();
+  renderBudget();
+  setTab("pick");
+  setLeg("sydney");
+})();
+</script>
+</body>
+</html>
