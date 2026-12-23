@@ -85,6 +85,59 @@ li{margin:0 0 8px}
   th,td{padding:8px 6px}
   .seg button{font-size:13px;padding:8px 10px}
 }
+/* info pop-ups */
+.info{display:inline-flex;align-items:center;justify-content:center;gap:3px;border:1px solid #c9dfe7;background:var(--accent-soft);color:var(--accent);font:inherit;font-size:12px;font-weight:600;line-height:1.2;padding:3px 8px;border-radius:999px;cursor:pointer;margin-left:6px;vertical-align:1px;white-space:nowrap;min-height:24px}
+.info.icon{width:24px;height:24px;padding:0;margin-left:5px;font-size:13px}
+.info:focus-visible,.modal .x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+td .info{margin-left:4px}
+.modal{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.modal[hidden]{display:none!important}
+.modal .backdrop{position:absolute;inset:0;background:rgba(29,29,31,.48)}
+.modal .sheet{position:relative;background:var(--paper);width:100%;max-width:560px;max-height:88vh;max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:18px 18px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+.modal .x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.modal h3{font-size:19px;line-height:1.3;margin:0 40px 10px 0;letter-spacing:-0.01em}
+.modal .body{font-size:15px}
+.modal .body p{margin:0 0 10px}
+.modal .body ul{margin:0 0 10px}
+.modal .body table{font-size:13px;margin:4px 0 10px}
+.modal .body th,.modal .body td{padding:7px 6px}
+.modal .note{font-size:13px;color:var(--muted);margin-top:8px}
+body.modalopen{overflow:hidden}
+@media (min-width:640px){.modal{align-items:center;padding:24px}.modal .sheet{border-radius:18px;max-height:82vh}}
+/* van cards */
+.vgrid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media (min-width:640px){.vgrid{grid-template-columns:1fr 1fr}}
+.vcard{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--paper);display:flex;flex-direction:column}
+.vcard.top{border-color:#bcd6df;background:#fbfdfe}
+.vcard .tier{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.vcard h3{font-size:17px;margin:2px 0 2px;line-height:1.3}
+.vcard .model{font-size:14px;color:var(--muted);margin:0 0 8px}
+.vcard .price{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+.vcard .pp{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}
+.vcard dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0 0 8px;font-size:14px}
+.vcard dt{color:var(--muted)}
+.vcard dd{margin:0}
+.vcard ul{font-size:14px;padding-left:18px;margin:0 0 10px}
+.vcard li{margin:0 0 4px}
+.vcard .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vcard .acts .info{margin-left:0}
+.vcard .acts a{font-size:14px;font-weight:600;color:var(--accent)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--muted);margin:0 4px 4px 0}
+.tag.yes{background:var(--ok-bg);color:var(--ok-ink)}
+.tag.no{background:var(--warn-bg);color:var(--warn-ink)}
+/* pros cons */
+.pc{display:grid;grid-template-columns:1fr;gap:12px;margin-top:8px}
+@media (min-width:640px){.pc{grid-template-columns:1fr 1fr}}
+.pc .col{border:1px solid var(--line);border-radius:14px;padding:14px}
+.pc h3{font-size:16px;margin:0 0 8px}
+.pc h4{font-size:13px;margin:10px 0 6px;letter-spacing:.03em;text-transform:uppercase}
+.pc h4.pro{color:var(--ok-ink)}
+.pc h4.con{color:var(--warn-ink)}
+.pc ul{font-size:14px;padding-left:18px}
+.pc li{margin:0 0 6px}
+.difftiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}
+.difftiles .metric .v{font-size:20px}
+.small{font-size:13px;color:var(--muted)}
 </style>
 
 </head>
@@ -224,6 +277,169 @@ li{margin:0 0 8px}
           </tbody>
         </table>
       </div>
+    </section>
+
+    <section class="card" id="vanOptions">
+      <h2>Reputable campervan &amp; Sprinter options</h2>
+      <p>Sydney to Brisbane, Sat Oct 16 to Thu Oct 21 (5 nights, 5 billable days if you return by your pickup time). Totals are for two and include the van, one way fee, zero excess cover, 5 powered holiday park nights, fuel, tolls, and the same Cairns hire car used in the $1,310 car pick, so every option lines up with the cost breakdown. Rates are spring season price study figures (checked Dec 11, 2026), not live quotes for your dates. <button type="button" class="info" data-info="method">How totals are built</button></p>
+      <div class="vgrid">
+        <article class="vcard top">
+          <div class="tier">Premium Sprinter</div>
+          <h3>Maui Ultima / Ultima Plus</h3>
+          <p class="model">Mercedes Sprinter motorhome, 7.0 m, newest fleet in the THL group</p>
+          <div><span class="tag yes">Shower &amp; toilet</span><span class="tag">7 day one way minimum</span></div>
+          <div class="price">About $2,370 combined</div>
+          <div class="pp">About $1,185 per person · about AU$392/day before fees</div>
+          <ul>
+            <li>Newest, best finished vans, full ensuite, reverse cycle AC on mains power.</li>
+            <li>Priciest daily rate, and 7.0 m is the hardest to park in Byron and coastal towns.</li>
+          </ul>
+          <div class="acts"><button type="button" class="info" data-info="maui">Details</button><a href="https://www.maui-rentals.com/au/en/motorhome-hire/2-berth-motorhome-ultima" target="_blank" rel="noopener">Maui Ultima site</a></div>
+        </article>
+
+        <article class="vcard top">
+          <div class="tier">Premium 2 berth</div>
+          <h3>Star RV Polaris 2</h3>
+          <p class="model">6.4 m self contained motorhome built for couples (Fiat Ducato)</p>
+          <div><span class="tag yes">Shower &amp; toilet</span><span class="tag">Minimum varies by demand</span></div>
+          <div class="price">Quote at booking</div>
+          <div class="pp">No published daily rate · one way fee about AU$295 ($191)</div>
+          <ul>
+            <li>Shorter than the 7 m Sprinters, linen and kitchen kit included, unlimited km.</li>
+            <li>One way fee is higher than the THL brands, and minimum hire can rise in October.</li>
+          </ul>
+          <div class="acts"><button type="button" class="info" data-info="star">Details</button><a href="https://www.starrv.com/au/motorhome-hire-au/2-berth-polaris" target="_blank" rel="noopener">Star RV Polaris 2 site</a></div>
+        </article>
+
+        <article class="vcard">
+          <div class="tier">Mid range Sprinter</div>
+          <h3>Apollo Euro Tourer</h3>
+          <p class="model">Mercedes Sprinter, 7.0 m, Apollo's deluxe couples campervan</p>
+          <div><span class="tag yes">Shower &amp; toilet</span><span class="tag">7 day one way minimum</span></div>
+          <div class="price">About $2,240 combined</div>
+          <div class="pp">About $1,120 per person · about AU$350/day before fees</div>
+          <ul>
+            <li>Same Sprinter base and bathroom as the premium vans for less per day.</li>
+            <li>Older fleet than Maui, and the 7 day minimum means paying for 2 unused days.</li>
+          </ul>
+          <div class="acts"><button type="button" class="info" data-info="apollo">Details</button><a href="https://www.apollocamper.com/vehicles/campervans/euro-tourer" target="_blank" rel="noopener">Apollo Euro Tourer site</a></div>
+        </article>
+
+        <article class="vcard">
+          <div class="tier">Mid range</div>
+          <h3>Britz Venturer / HiTop</h3>
+          <p class="model">Venturer: 7.0 m self contained 2 berth · HiTop: high roof, no bathroom</p>
+          <div><span class="tag yes">Venturer: shower &amp; toilet</span><span class="tag no">HiTop: no shower or toilet</span></div>
+          <div class="price">About $2,040 to $2,230 combined</div>
+          <div class="pp">About $1,020 to $1,115 per person · HiTop about AU$288, Trailblazer about AU$347/day</div>
+          <ul>
+            <li>Big network with Sydney and Brisbane depots, AU$205 one way fee from Apr 2027.</li>
+            <li>7 day one way minimum. Check which model you get, the HiTop has no bathroom.</li>
+          </ul>
+          <div class="acts"><button type="button" class="info" data-info="britz">Details</button><a href="https://www.britz.com/au/en/venturer-popup" target="_blank" rel="noopener">Britz Venturer site</a></div>
+        </article>
+
+        <article class="vcard">
+          <div class="tier">Boutique peer to peer</div>
+          <h3>Camplify custom Sprinters</h3>
+          <p class="model">Owner listed Mercedes Sprinter and Vito conversions</p>
+          <div><span class="tag">Bathroom varies by van</span><span class="tag no">One way rarely offered</span></div>
+          <div class="price">About $1,255 to $1,400 combined</div>
+          <div class="pp">About $627 to $700 per person · only if the owner allows a Brisbane drop</div>
+          <ul>
+            <li>Sprinters from about AU$154/day, custom builds, damage protection included.</li>
+            <li>Most owners want the van back where it started, and one way fees can run several hundred dollars.</li>
+          </ul>
+          <div class="acts"><button type="button" class="info" data-info="camplify">Details</button><a href="https://www.camplify.com.au/brand/mercedes" target="_blank" rel="noopener">Camplify Mercedes vans</a></div>
+        </article>
+
+        <article class="vcard">
+          <div class="tier">Budget compact</div>
+          <h3>Spaceships / Mighty Highball</h3>
+          <p class="model">Compact 2 berth campervans for contrast</p>
+          <div><span class="tag no">No shower or toilet</span><span class="tag yes">Spaceships: 5 day minimum, no one way fee</span></div>
+          <div class="price">$1,260 combined (Spaceships)</div>
+          <div class="pp">$630 per person · Mighty Highball about $1,820 ($910 pp)</div>
+          <ul>
+            <li>Cheapest way to sleep in a van, easy to park, Spaceships has 24/7 contactless pickup.</li>
+            <li>1.2 m interior in the Spaceships Estima, no standing, and you use park amenity blocks.</li>
+          </ul>
+          <div class="acts"><button type="button" class="info" data-info="budget">Details</button><a href="https://spaceshipsrentals.com.au/" target="_blank" rel="noopener">Spaceships site</a> · <a href="https://www.mightycampers.com.au/" target="_blank" rel="noopener">Mighty site</a></div>
+        </article>
+      </div>
+      <p class="small" style="margin-top:10px">Also checked: Let's Go Motorhomes (AU$149 one way fee, 7 day standard minimum) and Cruisin Motorhomes (one way minimum 21 days). Neither fits a 5 day one way trip well. <button type="button" class="info" data-info="others">Why not these</button></p>
+    </section>
+
+    <section class="card" id="vanVsCar">
+      <h2>Deeper breakdown: campervan vs rental car + stays</h2>
+      <p>The Advisor's Pick uses a one way rental car and 5 coastal motels or Airbnb style stays. Here is why, what you gain and give up with each, and the exact price gap.</p>
+
+      <div class="pc">
+        <div class="col">
+          <h3>Campervan / Sprinter</h3>
+          <p class="small">Pick it if waking up on the coast and the road trip feel matter more than comfort and cost. <button type="button" class="info" data-info="whyvan">Why?</button></p>
+          <h4 class="pro">Positives</h4>
+          <ul>
+            <li>Wake up steps from the beach at beachfront holiday parks.</li>
+            <li>Unpack once for all 5 nights.</li>
+            <li>Make coffee and meals anywhere, which trims food spending.</li>
+            <li>The classic Australian coast road trip feel.</li>
+            <li>A Sprinter or high top lets you stand up inside.</li>
+          </ul>
+          <h4 class="con">Negatives</h4>
+          <ul>
+            <li>Free camping is banned in Byron Shire and most coastal towns, so you pay for a holiday park every night. <button type="button" class="info icon" data-info="byron" aria-label="Byron Bay camping rules">&#9432;</button></li>
+            <li>A 6.4 to 7 m van is tight to drive and park in Byron, Sydney, and small town centers.</li>
+            <li>Smaller bed and bathroom, and cool, damp October nights (about 12 to 15C).</li>
+            <li>One way fees, zero excess cover, and 7 day minimums add up fast. <button type="button" class="info icon" data-info="fees" aria-label="Van fees explained">&#9432;</button></li>
+            <li>Depot hours (about 9:00 AM to 3:30 PM) eat into pickup and drop off days.</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Rental car + motels / Airbnbs</h3>
+          <p class="small">Pick it if sleep, easy parking, and keeping every Sydney and Port Douglas night matter most. <button type="button" class="info" data-info="whycar">Why?</button></p>
+          <h4 class="pro">Positives</h4>
+          <ul>
+            <li>A real queen or king bed every night.</li>
+            <li>Private hot shower, heating, and AC, handy in Coffs Harbour's wet October.</li>
+            <li>Easy parking at beaches, lookouts, and cafes.</li>
+            <li>Lower fuel and insurance costs.</li>
+            <li>Stay in local neighborhoods around Lennox Head, Yamba, and Brisbane.</li>
+          </ul>
+          <h4 class="con">Negatives</h4>
+          <ul>
+            <li>Pack and unpack every 1 to 2 nights.</li>
+            <li>Fixed check in and check out times.</li>
+            <li>You eat out more, so food costs run higher.</li>
+            <li>A little less spontaneous, since each night is booked ahead.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="font-size:17px;margin:18px 0 6px">Actual price difference, line by line</h3>
+      <p class="small">Like for like: both columns include the Cairns hire car for Port Douglas. Campervan column uses the site's 5 day 2 berth benchmark of $1,810. <button type="button" class="info" data-info="method">How totals are built</button></p>
+      <div class="tablewrap">
+        <table id="diffTable">
+          <thead><tr><th>Line item</th><th class="num">Campervan</th><th class="num">Car + stays</th><th class="num">Difference</th></tr></thead>
+          <tbody>
+            <tr><td>Vehicle hire <button type="button" class="info icon" data-info="vehicle" aria-label="Vehicle hire math">&#9432;</button></td><td class="num">$705</td><td class="num">$336</td><td class="num">+$369</td></tr>
+            <tr><td>One way fee <button type="button" class="info icon" data-info="oneway" aria-label="One way fee explained">&#9432;</button></td><td class="num">$132</td><td class="num">$0</td><td class="num">+$132</td></tr>
+            <tr><td>Zero excess cover <button type="button" class="info icon" data-info="insurance" aria-label="Insurance and excess explained">&#9432;</button></td><td class="num">$200</td><td class="num">$0</td><td class="num">+$200</td></tr>
+            <tr><td>Where you sleep (5 nights) <button type="button" class="info icon" data-info="sleep" aria-label="Parks vs stays explained">&#9432;</button></td><td class="num">$250</td><td class="num">$549</td><td class="num">&minus;$299</td></tr>
+            <tr><td>Fuel, about 1,000 km <button type="button" class="info icon" data-info="fuel" aria-label="Fuel math">&#9432;</button></td><td class="num">$200</td><td class="num">$90</td><td class="num">+$110</td></tr>
+            <tr><td>Tolls</td><td class="num">$30</td><td class="num">$16</td><td class="num">+$14</td></tr>
+            <tr><td>Cairns hire car (Port Douglas) <button type="button" class="info icon" data-info="cairns" aria-label="Cairns hire car explained">&#9432;</button></td><td class="num">$293</td><td class="num">$319</td><td class="num">&minus;$26</td></tr>
+            <tr class="emph"><td>Combined total for two</td><td class="num">$1,810</td><td class="num">$1,310</td><td class="num">+$500</td></tr>
+            <tr class="emph"><td>Per person split</td><td class="num">$905</td><td class="num">$655</td><td class="num">+$250</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="difftiles">
+        <div class="metric"><div class="v">+$500</div><div class="l">Campervan costs more, combined</div><div class="d">$1,810 vs $1,310</div></div>
+        <div class="metric"><div class="v">+$250</div><div class="l">More per person</div><div class="d">$905 vs $655 pp</div></div>
+      </div>
+      <p style="margin-top:10px">The van saves about $299 on sleeping, but the hire, one way fee, cover, fuel, and tolls cost about $825 more. Net: the campervan runs <strong>$500 more for two ($250 each)</strong>. A newer 7 day high top or premium Sprinter pushes that to $1,160 more ($580 each), and a premium Sprinter at today's spring rates lands near $2,240 to $2,370 ($1,120 to $1,185 pp). The budget Spaceships compact is the one van that comes in lower, at $1,260 ($630 pp), which is $50 less than the car ($25 each), but it has no standing room and no bathroom. <button type="button" class="info" data-info="ranges">See all options</button></p>
+      <p class="small">Food is not in this table. Cooking in the van can save money, but the site already prices food separately, and the saving would not close a $500 gap.</p>
     </section>
 
     <section class="card">
@@ -577,6 +793,173 @@ li{margin:0 0 8px}
   renderBudget();
   setTab("pick");
   setLeg("sydney");
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var FX = "Converted at 1 AUD = 0.6463 USD, the same rate as the rest of this plan.";
+  var INFO = {
+    method: { t: "How the van totals are built", h:
+      "<p>Every van total covers the same 5 days (Sat Oct 16 to Thu Oct 21) and the same extras, so it compares directly with the $1,310 car pick:</p>" +
+      "<ul><li>Van hire for 5 days at the spring season rate from a Dec 11, 2026 price study (7 night rentals, basic cover).</li><li>One way fee: AU$205 ($132) for Maui, Britz, Apollo, and Mighty on pickups from Apr 1, 2027.</li><li>Zero excess cover: AU$67/day, AU$335 ($217) for 5 days.</li><li>5 powered holiday park nights at AU$75, AU$375 ($242).</li><li>Fuel: 110 L of diesel at about AU$2.48/L, about AU$273 ($176).</li><li>Tolls: about $19.</li><li>Cairns hire car for Port Douglas: $319, the same as in the $1,310 car pick.</li></ul>" +
+      "<p>These are planning estimates, not quotes for your dates. October is Sydney's most expensive van month (median AU$218/day for a 2 berth), so live quotes can land higher.</p><p class='note'>" + FX + "</p>" },
+    road: { t: "Road leg & Port Douglas car", h:
+      "<p>This line covers the Sydney to Brisbane drive plus getting from Cairns to Port Douglas.</p>" +
+      "<table><thead><tr><th>Choice</th><th class='num'>Combined</th><th class='num'>Per person</th></tr></thead><tbody>" +
+      "<tr><td>Budget: Spaceships compact van</td><td class='num'>$1,260</td><td class='num'>$630</td></tr>" +
+      "<tr><td>Value: rental car + 5 coastal stays</td><td class='num'>$1,310</td><td class='num'>$655</td></tr>" +
+      "<tr><td>Comfort: newer 7 day high top van</td><td class='num'>$2,470</td><td class='num'>$1,235</td></tr></tbody></table>" +
+      "<p>The 5 day benchmark campervan comes to $1,810 ($905 pp), which is $500 more than the car ($250 pp). See the deeper breakdown in Full Plan &amp; Options.</p>" },
+    stays: { t: "City & Reef stays", h:
+      "<p>This line is only Sydney (3 nights) and Port Douglas (4 nights). The 5 road trip nights are inside the Road leg line, either as coastal motels or Airbnb style stays, or as holiday park sites if you take a van.</p><p>Value: Barangaroo Park Apts $732 + Silkari Reflections $607 = $1,339 combined ($669.50 pp).</p>" },
+    vehicle: { t: "Vehicle hire", h:
+      "<p><strong>Campervan $705:</strong> the observed 5 day benchmark is $837, which is AU$218/day for 5 days plus the AU$205 one way fee. Taking the one way fee out leaves $705 for the van itself.</p>" +
+      "<p><strong>Car $336:</strong> a one way compact rental car for 5 days, about AU$520 all in.</p><p>The van costs about $369 more to hire before any extras.</p><p class='note'>" + FX + "</p>" },
+    oneway: { t: "One way fee", h:
+      "<p>Dropping a van in Brisbane instead of returning it to Sydney costs AU$205 ($132) with Maui, Britz, Apollo, and Mighty for pickups from Apr 1, 2027. Star RV is about AU$295 ($191), Let's Go AU$149 ($96), and Spaceships charges no one way fee.</p>" +
+      "<p>Apollo, Britz, Maui, and Mighty also have one way minimums from 7 days. For a 5 day trip that means paying for 2 unused days or cutting a night in Sydney or Port Douglas.</p><p>The one way car hire estimate already includes its one way fee.</p>" },
+    insurance: { t: "Zero excess cover", h:
+      "<p>Standard van cover leaves you liable for a large excess if anything is damaged. Apollo lists AU$5,000 for Hitop and AU$7,500 for other 2WD vans, and Star RV and Maui list AU$7,500.</p>" +
+      "<p>Bringing that to zero costs about AU$57 to $67/day at Apollo, about $200 for 5 days. Star RV Comprehensive is AU$75/day. Skipping it saves money but leaves a bond of up to AU$7,500 on your card.</p>" +
+      "<p>The car estimate assumes standard rental cover, so it shows $0 here. If you add excess reduction on the car, expect the car total to rise.</p>" },
+    sleep: { t: "Where you sleep, 5 nights", h:
+      "<p><strong>Campervan $250:</strong> 5 powered holiday park nights. Sites around Byron Bay start around AU$39 to AU$75, and nicer beachfront sites run higher. Free camping is not a legal way to save here.</p>" +
+      "<p><strong>Car + stays $549:</strong> 5 coastal motels or Airbnb style stays at about AU$170 a night.</p><p>This is the one line where the van is cheaper, by about $299.</p>" },
+    cairns: { t: "Cairns hire car (Port Douglas)", h: "<p>Both options need a way from Cairns airport to Port Douglas, about 65 km each way. The plan prices a 4 day hire car so you can self drive the Daintree.</p><p>The car pick carries $319 for it. The site's $1,810 van benchmark carries about $290, shown here as $293 so the column adds exactly to $1,810. The $26 gap is rounding inside the original estimates, not a real difference between the options.</p><p>Using the $115 round trip Port Douglas shuttle instead drops the car pick to $1,115 ($557.50 pp).</p>" },
+    fuel: { t: "Fuel math, about 1,000 km", h:
+      "<p><strong>Sprinter or high top:</strong> about 10 to 12 L/100 km of diesel. At 11 L that is 110 L. NSW diesel averaged about 248 c/L in December 2026, so about AU$273 ($176). The $200 in the table is the plan's estimate, which allows for price swings.</p>" +
+      "<p><strong>Compact car:</strong> about 7 L/100 km, about 70 L. NSW unleaded averaged about 200 c/L, so about AU$140 ($90).</p><p>The van burns more fuel per km and diesel costs more per litre, so fuel runs about $110 more.</p>" },
+    byron: { t: "Byron Bay camping rules", h:
+      "<p>Byron Shire Council prohibits camping in streets, parks, and reserves. Compliance patrols run seven days a week. The on the spot fine is $110, and serious or repeat breaches can go to court with a maximum penalty of $2,200.</p>" +
+      "<p>Visitors can stay in approved holiday parks and campgrounds. That is why every van night on this route is budgeted as a paid powered site.</p>" },
+    fees: { t: "Van fees that add up", h:
+      "<ul><li>One way fee: AU$205 ($132) on the THL brands, about AU$295 ($191) at Star RV.</li><li>Zero excess cover: about AU$57 to $75/day, roughly $200 to $242 for 5 days.</li><li>7 day one way minimum at Apollo, Britz, Maui, and Mighty: 2 extra days at about AU$218/day is about $282 more, or you lose a night elsewhere.</li><li>Holiday parks: every night, because free camping is fined.</li><li>Extras like an extra driver, gas refills, and card fees of 2 to 4% at some companies.</li></ul>" },
+    whyvan: { t: "Why pick the campervan", h:
+      "<p>The van wins on atmosphere. You can book beachfront holiday parks and wake up by the water, unpack once, and make coffee or dinner wherever you stop. For many couples that road trip feeling is the point of the coast leg.</p><p>It costs more here: $1,810 vs $1,310 for two, $500 more ($250 each), and the best vans carry 7 day one way minimums that squeeze the trip.</p>" },
+    whycar: { t: "Why pick the rental car + stays", h:
+      "<p>The car gives you a real bed, a private hot shower, and heating or AC every night, which matters with Coffs Harbour averaging 96 mm of rain in October. It is easy to park, cheaper on fuel and cover, and has no depot hours, so the Thursday drop off fits a midday flight north.</p><p>It also keeps all 3 Sydney nights and all 4 Port Douglas nights. The trade off is packing up every 1 to 2 nights and eating out more.</p>" },
+    ranges: { t: "All road leg options, for two", h:
+      "<table><thead><tr><th>Option</th><th class='num'>Combined</th><th class='num'>Per person</th><th class='num'>Vs car</th></tr></thead><tbody>" +
+      "<tr><td>Spaceships compact</td><td class='num'>$1,260</td><td class='num'>$630</td><td class='num'>&minus;$50</td></tr>" +
+      "<tr><td>Rental car + stays (Pick)</td><td class='num'>$1,310</td><td class='num'>$655</td><td class='num'>$0</td></tr>" +
+      "<tr><td>Camplify Sprinter (if one way allowed)</td><td class='num'>$1,255 to $1,400</td><td class='num'>$627 to $700</td><td class='num'>&minus;$55 to +$90</td></tr>" +
+      "<tr><td>5 day benchmark campervan</td><td class='num'>$1,810</td><td class='num'>$905</td><td class='num'>+$500</td></tr>" +
+      "<tr><td>Mighty Highball</td><td class='num'>$1,820</td><td class='num'>$910</td><td class='num'>+$510</td></tr>" +
+      "<tr><td>Britz HiTop (no bathroom)</td><td class='num'>$2,040</td><td class='num'>$1,020</td><td class='num'>+$730</td></tr>" +
+      "<tr><td>Apollo Euro Tourer</td><td class='num'>$2,240</td><td class='num'>$1,120</td><td class='num'>+$930</td></tr>" +
+      "<tr><td>Britz Trailblazer</td><td class='num'>$2,230</td><td class='num'>$1,115</td><td class='num'>+$920</td></tr>" +
+      "<tr><td>Maui Ultima Plus</td><td class='num'>$2,370</td><td class='num'>$1,185</td><td class='num'>+$1,060</td></tr>" +
+      "<tr><td>Newer 7 day high top</td><td class='num'>$2,470</td><td class='num'>$1,235</td><td class='num'>+$1,160</td></tr>" +
+      "</tbody></table><p class='note'>All totals include the Cairns hire car. Van company figures use spring season price study rates and are estimates.</p>" },
+    maui: { t: "Maui Ultima / Ultima Plus", h:
+      "<p>Premium Mercedes Sprinter motorhomes, 7.0 to 7.05 m long, 2.8 to 3.1 m tall, with ensuite shower and toilet, reverse cycle AC and heating on mains power, and a 1.90 x 1.70 m double bed. Drivers must be 21 or older. Maui Elite (under 1 year old) costs extra per day.</p>" +
+      "<table><tbody><tr><td>Hire, 5 days at about AU$392/day</td><td class='num'>$1,267</td></tr><tr><td>One way fee AU$205</td><td class='num'>$132</td></tr><tr><td>Zero excess cover</td><td class='num'>$217</td></tr><tr><td>5 holiday park nights</td><td class='num'>$242</td></tr><tr><td>Fuel and tolls</td><td class='num'>$195</td></tr><tr><td>Cairns hire car</td><td class='num'>$319</td></tr><tr class='emph'><td>Combined (per person)</td><td class='num'>$2,373 ($1,186)</td></tr></tbody></table>" +
+      "<p>Watch out: one way minimums from 7 days, standard excess AU$7,500, and a 7 m van is hard to park in town centers.</p>" },
+    star: { t: "Star RV Polaris 2", h:
+      "<p>Star RV's 2 berth motorhome for couples: 6.4 m long, double bed, full bathroom with shower and toilet, kitchen, linen and kitchen kit included, unlimited km. Built on a Fiat Ducato rather than a Sprinter (the Polaris 4 and 6 are Sprinters).</p>" +
+      "<p>Star RV does not publish daily rates, so price it at booking. Known costs: one way fee about AU$295 ($191), Comprehensive cover AU$75/day to bring the AU$7,500 excess to zero (about $242 for 5 days), Essentials AU$60/day lowers it to AU$2,500. Minimum hire changes with demand and season.</p>" +
+      "<p>Plus parks, fuel, tolls, and the Cairns car, it will likely land in the same range as the other premium vans.</p>" },
+    apollo: { t: "Apollo Euro Tourer", h:
+      "<p>Apollo's deluxe 2 berth on a Mercedes Sprinter, 7.0 to 7.05 m, with shower, toilet, 1.90 x 1.70 m double bed, and reverse cycle AC on mains power.</p>" +
+      "<table><tbody><tr><td>Hire, 5 days at about AU$350/day</td><td class='num'>$1,131</td></tr><tr><td>One way fee AU$205</td><td class='num'>$132</td></tr><tr><td>Zero excess cover</td><td class='num'>$217</td></tr><tr><td>5 holiday park nights</td><td class='num'>$242</td></tr><tr><td>Fuel and tolls</td><td class='num'>$195</td></tr><tr><td>Cairns hire car</td><td class='num'>$319</td></tr><tr class='emph'><td>Combined (per person)</td><td class='num'>$2,237 ($1,118)</td></tr></tbody></table>" +
+      "<p>Watch out: one way minimums from 7 days. The High Road cover is AU$67/day for 2WD campervans, with a standard excess of AU$7,500.</p>" },
+    britz: { t: "Britz Venturer / HiTop", h:
+      "<p>The Britz Venturer is a 7.0 m, 2 berth, certified self contained van with shower and toilet. The Britz HiTop is a high roof 2 berth without a bathroom, so you use park amenity blocks.</p>" +
+      "<p>Estimates for 5 days including all extras and the Cairns car: HiTop about $2,038 ($1,019 pp) at about AU$288/day, Trailblazer about $2,226 ($1,113 pp) at about AU$347/day. A Venturer should land in a similar range.</p>" +
+      "<p>One way fee AU$205 for pickups from Apr 1, 2027. One way minimums from 7 days.</p>" },
+    camplify: { t: "Camplify custom Sprinters", h:
+      "<p>Camplify is Australia's peer to peer campervan marketplace. Mercedes Sprinters start from about AU$154/day, Vitos from about AU$120/day. Every booking includes damage protection. Bathrooms, layouts, and minimum nights vary by owner.</p>" +
+      "<p>At AU$154 to AU$200/day for 5 days, plus parks, fuel, tolls, and the Cairns car, the total is about $1,255 to $1,400 ($627 to $700 pp), before any one way fee.</p>" +
+      "<p>The catch: one way hire depends on the owner. Camplify lets owners offer it, and they set a fee that can be several hundred dollars to cover getting the van back.</p>" },
+    budget: { t: "Spaceships / Mighty Highball", h:
+      "<p><strong>Spaceships:</strong> Toyota Estima with a 1.2 m interior, so no standing room. 5 day minimum, no one way fee, 24/7 contactless pickup and drop off. Site total $1,260 ($630 pp).</p>" +
+      "<p><strong>Mighty Highball:</strong> compact 2 berth, no shower or toilet, about AU$228/day in spring. With the AU$205 one way fee, cover, parks, fuel, tolls, and Cairns car, about $1,820 ($910 pp). Mighty is the value brand of the same group as Maui, Britz, and Apollo, with older vehicles.</p>" +
+      "<p>Both are easy to park, but you lose the bathroom and the stand up space that make a van feel comfortable.</p>" },
+    others: { t: "Let's Go and Cruisin", h:
+      "<p><strong>Let's Go Motorhomes:</strong> one way fee AU$149 between Sydney and Brisbane, but the standard minimum rental is 7 days, and minimums can rise on one way rentals.</p><p><strong>Cruisin Motorhomes:</strong> the 2 Berth Rover is a compact 5.94 m motorhome with shower and toilet, but Cruisin's one way minimum is 21 days.</p><p>Neither fits a 5 day Sydney to Brisbane trip well.</p>" }
+  };
+
+  var modal = document.createElement("div");
+  modal.className = "modal";
+  modal.id = "infoModal";
+  modal.hidden = true;
+  modal.innerHTML = '<div class="backdrop" data-close="1"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="infoTitle" tabindex="-1"><button type="button" class="x" data-close="1" aria-label="Close">&times;</button><h3 id="infoTitle"></h3><div class="body" id="infoBody"></div></div>';
+  document.body.appendChild(modal);
+  var lastFocus = null;
+
+  function openInfo(key) {
+    var d = INFO[key];
+    if (!d) return;
+    lastFocus = document.activeElement;
+    document.getElementById("infoTitle").textContent = d.t;
+    document.getElementById("infoBody").innerHTML = d.h;
+    modal.hidden = false;
+    document.body.classList.add("modalopen");
+    modal.querySelector(".sheet").scrollTop = 0;
+    modal.querySelector(".x").focus();
+  }
+  function closeInfo() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove("modalopen");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-info]");
+    if (b) { e.preventDefault(); openInfo(b.getAttribute("data-info")); return; }
+    if (!modal.hidden && e.target.closest("[data-close]")) closeInfo();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeInfo();
+    if (e.key === "Tab" && !modal.hidden) {
+      var f = modal.querySelector(".x");
+      e.preventDefault(); f.focus();
+    }
+  });
+
+  function decorateTables() {
+    ["advisorTable", "summaryTable"].forEach(function (id) {
+      Array.prototype.forEach.call(document.querySelectorAll("#" + id + " tbody tr"), function (tr) {
+        var td = tr.children[0];
+        if (!td || td.querySelector(".info")) return;
+        var name = td.textContent.trim();
+        var key = name.indexOf("Road leg") === 0 ? "road" : (name.indexOf("City & Reef stays") === 0 ? "stays" : null);
+        if (!key) return;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "info icon";
+        b.setAttribute("data-info", key);
+        b.setAttribute("aria-label", "Explain " + name);
+        b.innerHTML = "&#9432;";
+        td.appendChild(b);
+      });
+    });
+  }
+  decorateTables();
+  var cl = document.getElementById("catList");
+  if (cl && window.MutationObserver) new MutationObserver(decorateTables).observe(cl, { childList: true });
+  var st = document.querySelector("#summaryTable tbody");
+  if (st && window.MutationObserver) new MutationObserver(decorateTables).observe(st, { childList: true });
+
+  // info pills on the existing road leg comparison rows
+  var roadCard = Array.prototype.find.call(document.querySelectorAll("#panelPlan section.card"), function (s) {
+    var h = s.querySelector("h2"); return h && h.textContent.indexOf("road leg: 3 options") >= 0;
+  });
+  if (roadCard) {
+    var map = { "Rental car": "whycar", "Spaceships": "budget", "7 day high top": "fees" };
+    Array.prototype.forEach.call(roadCard.querySelectorAll("tbody tr"), function (tr) {
+      var td = tr.children[0];
+      Object.keys(map).forEach(function (k) {
+        if (td.textContent.indexOf(k) === 0 && !td.querySelector(".info")) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "info icon"; b.setAttribute("data-info", map[k]);
+          b.setAttribute("aria-label", "More about " + td.textContent.trim()); b.innerHTML = "&#9432;";
+          td.appendChild(b);
+        }
+      });
+    });
+  }
 })();
 </script>
 </body>
